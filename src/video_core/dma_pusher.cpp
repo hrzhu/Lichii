@@ -950,7 +950,6 @@ size_t DmaPusher::ProcessCommands(std::span<const CommandHeader> commands, size_
                 SetState(command_header);
                 dma_state.non_incrementing = false;
                 dma_increment_once = false;
-                auto& split = VideoCommon::GpuSplit::Get();
                 const u32 count = dma_state.method_count;
                 if (split.Active() && split.FrontMacros() && count > 1 &&
                     RunIncreasing3D(commands.subspan(index + 1), word_offset + index + 1)) {
